@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Super Tacos San Andrés | Los Reyes del Taco</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --rojo: #c62828;
+            --rojo-oscuro: #8b1a1a;
+            --amarillo: #ffb300;
+            --amarillo-claro: #ffd54f;
+            --crema: #fff8e1;
+            --marron: #3e2723;
+            --verde: #2e7d32;
+            --blanco: #fffef9;
+            --sombra: 0 10px 30px rgba(0, 0, 0, 0.3);
+            --transicion: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(180deg, #fff9e6 0%, #fff3cd 50%, #ffe8b0 100%);
+            color: #2c1810;
+            line-height: 1.7;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(255, 179, 0, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 80% 20%, rgba(198, 40, 40, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(255, 215, 0, 0.05) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #b71c1c 0%, #d32f2f 40%, #c62828 100%);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 5px solid var(--amarillo);
+            animation: headerGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes headerGlow {
+            0% { border-bottom-color: #ffb300; box-shadow: 0 8px 32px rgba(255, 179, 0, 0.3); }
+            100% { border-bottom-color: #ffd54f; box-shadow: 0 8px 40px rgba(255, 179, 0, 0.5); }
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 30px;
+            flex-wrap: wrap;
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            cursor: pointer;
+        }
+
+        .mascota-container {
+            position: relative;
+            animation: floatMascot 4s ease-in-out infinite;
+            cursor: pointer;
+            user-select: none;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.4));
+        }
+
+        @keyframes floatMascot {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-12px) rotate(5deg); }
+            75% { transform: translateY(-6px) rotate(-3deg); }
+        }
+
+        .mascota-taco {
+            font-size: 4.5rem;
+            display: inline-block;
+            background: radial-gradient(circle at 40% 40%, #ffecb3, #ffa000);
+            border-radius: 50%;
+            width: 110px;
+            height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 0 6px #ffb300, 0 15px 30px rgba(0,0,0,0.5), inset 0 0 20px rgba(255,255,255,0.3);
+            border: 3px dashed #5d2e0c;
+            transition: all 0.3s ease;
+            animation: pulseMascot 2s infinite;
+        }
+
+        @keyframes pulseMascot {
+            0%, 100% { box-shadow: 0 0 0 6px #ffb300, 0 15px 30px rgba(0,0,0,0.5); }
+            50% { box-shadow: 0 0 0 12px #ffb300, 0 20px 40px rgba(0,0,0,0.7); }
+        }
+
+        .mascota-taco:hover {
+            transform: scale(1.15) rotate(10deg);
+        }
+
+        .logo-texto h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #ffd54f;
+            text-shadow: 4px 4px 0 #6d1a1a, 2px 2px 15px rgba(0,0,0,0.5);
+            letter-spacing: 3px;
+            line-height: 1.1;
+        }
+
+        .logo-texto .subtitulo {
+            color: #ffecb3;
+            font-weight: 700;
+            font-size: 1rem;
+            background: rgba(0,0,0,0.3);
+            padding: 4px 16px;
+            border-radius: 30px;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav-menu li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 12px 20px;
+            border-radius: 40px;
+            transition: var(--transicion);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(8px);
+            white-space: nowrap;
+            border: 2px solid transparent;
+        }
+
+        .nav-menu li a:hover {
+            background: var(--amarillo);
+            color: var(--rojo-oscuro);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255,179,0,0.6);
+            border: 2px solid white;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            background: linear-gradient(135deg, rgba(139, 26, 26, 0.9) 0%, rgba(198, 40, 40, 0.85) 100%),
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><pattern id="tacos" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"><text x="10" y="50" font-size="40">🌮</text></pattern></defs><rect width="1200" height="800" fill="%23b71c1c"/><rect width="1200" height="800" fill="url(%23tacos)" opacity="0.1"/><circle cx="200" cy="200" r="180" fill="%23ffb300" opacity="0.15"/><circle cx="1000" cy="600" r="220" fill="%23ffa000" opacity="0.1"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            border-bottom: 12px solid var(--amarillo);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,215,0,0.1);
+            border-radius: 50%;
+            top: -150px;
+            right: -150px;
+            animation: rotateGlow 25s linear infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: rgba(255,215,0,0.08);
+            border-radius: 50%;
+            bottom: -80px;
+            left: -80px;
+            animation: rotateGlow 20s linear infinite reverse;
+        }
+
+        @keyframes rotateGlow {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.4); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            animation: slideDown 1.2s ease;
+            padding: 20px;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-60px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-content h2 {
+            font-size: 5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--amarillo);
+            text-shadow: 6px 6px 0 var(--rojo-oscuro), 3px 3px 20px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+            letter-spacing: 5px;
+            line-height: 1.1;
+        }
+
+        .hero-badge {
+            background: linear-gradient(135deg, #ffb300, #ff8f00);
+            color: var(--rojo-oscuro);
+            font-size: 2rem;
+            font-weight: 800;
+            padding: 18px 40px;
+            border-radius: 60px;
+            display: inline-block;
+            margin: 25px 0;
+            border: 5px solid white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+
+        .hero-descripcion {
+            font-size: 1.8rem;
+            margin: 25px 0;
+            font-weight: 600;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+            color: #fff;
+        }
+
+        .btn-principal {
+            background: linear-gradient(135deg, #ffb300, #ff8f00);
+            color: var(--rojo-oscuro);
+            padding: 20px 50px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            border-radius: 60px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            border: 4px solid white;
+            transition: var(--transicion);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            cursor: pointer;
+            margin: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .btn-principal:hover {
+            background: linear-gradient(135deg, #ffa000, #ff6f00);
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.7);
+        }
+
+        /* Secciones */
+        .seccion {
+            padding: 100px 25px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .titulo-seccion {
+            font-size: 3.5rem;
+            text-align: center;
+            color: var(--rojo);
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            text-shadow: 2px 2px 0 rgba(255,179,0,0.3);
+        }
+
+        .subtitulo-seccion {
+            text-align: center;
+            color: #5d3a1a;
+            font-size: 1.4rem;
+            margin-bottom: 60px;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        /* Menú */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            margin-bottom: 50px;
+        }
+
+        .tarjeta-taco {
+            background: white;
+            border-radius: 35px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(180, 40, 20, 0.35);
+            transition: var(--transicion);
+            border: 4px solid var(--amarillo);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .tarjeta-taco:hover {
+            transform: translateY(-18px) scale(1.03);
+            box-shadow: 0 35px 60px rgba(200, 60, 20, 0.6);
+            border-color: #ff8f00;
+        }
+
+        .tarjeta-header {
+            background: linear-gradient(135deg, #ffb300, #ff8f00);
+            padding: 40px;
+            text-align: center;
+            font-size: 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tarjeta-header::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 30px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            filter: blur(10px);
+        }
+
+        .etiqueta-especial {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--rojo);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1rem;
+            transform: rotate(5deg);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            animation: wiggle 3s infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(5deg); }
+            50% { transform: rotate(-3deg); }
+        }
+
+        .tarjeta-body {
+            padding: 35px;
+        }
+
+        .tarjeta-body h3 {
+            font-size: 2.2rem;
+            color: var(--rojo);
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .tarjeta-body p {
+            color: #5d3a1a;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .precio {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: #b71c1c;
+            margin: 20px 0;
+            text-shadow: 1px 1px 0 rgba(0,0,0,0.1);
+        }
+
+        .incluye-nopales {
+            background: #4caf50;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            font-weight: bold;
+            font-size: 0.95rem;
+            margin-top: 10px;
+        }
+
+        /* Sección Con Queso */
+        .seccion-con-queso {
+            background: linear-gradient(135deg, #fff8e1, #ffe0b2);
+            border-radius: 45px;
+            padding: 55px;
+            margin-top: 60px;
+            border: 6px dashed var(--rojo);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+
+        .seccion-con-queso::before {
+            content: '🧀';
+            position: absolute;
+            font-size: 18rem;
+            opacity: 0.08;
+            right: -40px;
+            bottom: -40px;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .seccion-con-queso::after {
+            content: '🧀';
+            position: absolute;
+            font-size: 12rem;
+            opacity: 0.05;
+            left: -30px;
+            top: -30px;
+            animation: float 8s ease-in-out infinite reverse;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(12deg); }
+        }
+
+        .queso-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 35px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .queso-item {
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            transition: var(--transicion);
+            border: 3px solid #ffb300;
+        }
+
+        .queso-item:hover {
+            transform: scale(1.06);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+            border-color: #ff8f00;
+        }
+
+        .queso-item .icono {
+            font-size: 5rem;
+            margin-bottom: 18px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .queso-item h3 {
+            color: var(--rojo);
+            font-size: 1.6rem;
+            font-weight: 800;
+        }
+
+        .queso-item .precio-queso {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #b71c1c;
+            margin-top: 15px;
+        }
+
+        .badge-queso {
+            background: linear-gradient(135deg, #ffb300, #ff8f00);
+            color: #8b1a1a;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 12px;
+            font-size: 1rem;
+        }
+
+        /* Sección Carne por Kilo */
+        .seccion-carne-kilo {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            border-radius: 45px;
+            padding: 55px;
+            margin-top: 60px;
+            border: 6px solid var(--rojo);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+        }
+
+        .seccion-carne-kilo::before {
+            content: '🥩';
+            position: absolute;
+            font-size: 15rem;
+            opacity: 0.07;
+            right: -30px;
+            top: -30px;
+            animation: float 7s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .carne-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 35px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .carne-item {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            transition: var(--transicion);
+            border: 3px solid #ffb300;
+            cursor: pointer;
+        }
+
+        .carne-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.4);
+            border-color: var(--rojo);
+        }
+
+        .carne-item .icono-carne {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        .carne-item h3 {
+            color: var(--rojo);
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .carne-item .precio-carne {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: #b71c1c;
+            margin: 15px 0;
+        }
+
+        .carne-item .tipo-carne {
+            background: #4caf50;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin: 5px;
+        }
+
+        /* Sistema de Calificación */
+        .rating-section {
+            background: white;
+            border-radius: 45px;
+            padding: 55px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            margin: 60px 0;
+            border: 5px solid var(--amarillo);
+        }
+
+        .estrellas-interactivas {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            font-size: 3.5rem;
+            cursor: pointer;
+            margin: 25px 0;
+        }
+
+        .estrella {
+            color: #ccc;
+            transition: var(--transicion);
+            text-shadow: 0 3px 8px rgba(0,0,0,0.3);
+        }
+
+        .estrella.activa,
+        .estrella:hover {
+            color: #ffb300;
+            transform: scale(1.3);
+            text-shadow: 0 5px 15px rgba(255,179,0,0.6);
+        }
+
+        .form-review textarea,
+        .form-review input {
+            width: 100%;
+            padding: 22px;
+            border-radius: 30px;
+            border: 3px solid #ddd;
+            font-size: 1.1rem;
+            font-family: inherit;
+            margin: 15px 0;
+            transition: var(--transicion);
+        }
+
+        .form-review textarea:focus,
+        .form-review input:focus {
+            border-color: #ffb300;
+            outline: none;
+            box-shadow: 0 0 20px rgba(255,179,0,0.3);
+        }
+
+        .btn-enviar {
+            background: var(--rojo);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            border-radius: 45px;
+            font-weight: bold;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: var(--transicion);
+            box-shadow: 0 12px 25px rgba(198,40,40,0.5);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-enviar:hover {
+            background: var(--amarillo);
+            color: var(--rojo);
+            transform: scale(1.05);
+        }
+
+        .reseñas-publicas {
+            max-height: 450px;
+            overflow-y: auto;
+            padding-right: 20px;
+            margin-top: 35px;
+        }
+
+        .reseña-item {
+            background: #fff9e6;
+            padding: 25px;
+            border-radius: 30px;
+            margin-bottom: 20px;
+            border-left: 10px solid var(--amarillo);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Pedidos */
+        .pedido-form {
+            background: linear-gradient(135deg, #fff8e1, #ffe0b2);
+            border-radius: 55px;
+            padding: 50px;
+            box-shadow: 0 30px 55px rgba(139, 26, 26, 0.4);
+            border: 6px dashed var(--rojo);
+        }
+
+        .input-grupo {
+            margin-bottom: 25px;
+        }
+
+        .input-grupo label {
+            font-weight: 700;
+            color: var(--rojo-oscuro);
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .input-grupo input,
+        .input-grupo select,
+        .input-grupo textarea {
+            width: 100%;
+            padding: 20px;
+            border-radius: 30px;
+            border: 3px solid #ddd;
+            font-size: 1.1rem;
+            font-family: inherit;
+            background: white;
+            transition: var(--transicion);
+        }
+
+        .input-grupo input:focus,
+        .input-grupo select:focus,
+        .input-grupo textarea:focus {
+            border-color: #ffb300;
+            outline: none;
+            box-shadow: 0 0 20px rgba(255,179,0,0.3);
+        }
+
+        .pedido-confirmacion {
+            background: linear-gradient(135deg, #4caf50, #66bb6a);
+            color: white;
+            padding: 30px;
+            border-radius: 35px;
+            margin-top: 30px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.4rem;
+            display: none;
+            animation: bounceIn 0.7s;
+            box-shadow: 0 15px 30px rgba(76,175,80,0.4);
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.08); }
+            70% { transform: scale(0.95); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Panel Admin (COMPLETAMENTE OCULTO) */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.97);
+            z-index: 9999;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .admin-content {
+            background: white;
+            max-width: 1000px;
+            margin: 30px auto;
+            border-radius: 35px;
+            padding: 45px;
+            border: 6px solid var(--amarillo);
+            position: relative;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+
+        .btn-cerrar-admin {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            background: var(--rojo);
+            color: white;
+            border: none;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transicion);
+        }
+
+        .btn-cerrar-admin:hover {
+            background: #f44336;
+            transform: rotate(90deg);
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 18px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+
+        .admin-tab {
+            padding: 16px 32px;
+            border: none;
+            border-radius: 35px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transicion);
+            background: #eee;
+        }
+
+        .admin-tab.activo {
+            background: var(--rojo);
+            color: white;
+            box-shadow: 0 10px 25px rgba(198,40,40,0.4);
+        }
+
+        .pedido-card {
+            background: #fff3cd;
+            padding: 25px;
+            border-radius: 25px;
+            margin-bottom: 18px;
+            border-left: 8px solid #ffb300;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .login-admin {
+            background: white;
+            padding: 35px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        /* Contacto */
+        .contacto-wrapper {
+            background: linear-gradient(135deg, #3e1a1a, #5d2e0c);
+            color: white;
+            border-radius: 50px;
+            padding: 55px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            border: 5px solid var(--amarillo);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+        }
+
+        .contacto-info h3 {
+            color: var(--amarillo);
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+        }
+
+        .contacto-info p {
+            font-size: 1.4rem;
+            margin: 18px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .contacto-info i {
+            color: var(--amarillo);
+            font-size: 1.5rem;
+            width: 35px;
+        }
+
+        .btn-whatsapp {
+            background: #25d366;
+            color: white;
+            padding: 18px 35px;
+            border-radius: 45px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.3rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transicion);
+            margin-top: 25px;
+            box-shadow: 0 10px 25px rgba(37,211,102,0.4);
+        }
+
+        .btn-whatsapp:hover {
+            background: #128c7e;
+            transform: scale(1.08);
+            box-shadow: 0 15px 35px rgba(37,211,102,0.6);
+        }
+
+        .direccion-destacada {
+            background: rgba(255,179,0,0.2);
+            padding: 20px;
+            border-radius: 25px;
+            border: 2px dashed var(--amarillo);
+            margin-top: 20px;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #3e1a1a, #2c0e0e);
+            color: #ffecb3;
+            text-align: center;
+            padding: 45px;
+            border-top: 10px solid var(--amarillo);
+        }
+
+        footer p {
+            margin: 10px 0;
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+            
+            .hero-content h2 {
+                font-size: 2.8rem;
+                letter-spacing: 2px;
+            }
+            
+            .titulo-seccion {
+                font-size: 2.5rem;
+            }
+            
+            .hero-badge {
+                font-size: 1.4rem;
+                padding: 12px 25px;
+            }
+            
+            .hero-descripcion {
+                font-size: 1.3rem;
+            }
+            
+            .btn-principal {
+                padding: 15px 30px;
+                font-size: 1.2rem;
+            }
+            
+            .seccion {
+                padding: 60px 15px;
+            }
+            
+            .nav-menu {
+                gap: 8px;
+            }
+            
+            .nav-menu li a {
+                padding: 10px 15px;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo-wrapper" onclick="document.getElementById('inicio').scrollIntoView({behavior:'smooth'})">
+                <div class="mascota-container" id="mascotaSecreta" title="Super Tacos San Andrés">
+                    <div class="mascota-taco">🌮🤠</div>
+                </div>
+                <div class="logo-texto">
+                    <h1>Super Tacos<br>San Andrés</h1>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#inicio"><i class="fas fa-home"></i> Inicio</a></li>
+                <li><a href="#menu"><i class="fas fa-utensils"></i> Menú</a></li>
+                <li><a href="#con-queso"><i class="fas fa-cheese"></i> Con Queso</a></li>
+                <li><a href="#carne-kilo"><i class="fas fa-weight-hanging"></i> Carne x Kilo</a></li>
+                <li><a href="#calificar"><i class="fas fa-star"></i> Reseñas</a></li>
+                <li><a href="#pedidos"><i class="fas fa-shopping-cart"></i> Pedir</a></li>
+                <li><a href="#contacto"><i class="fas fa-phone"></i> Contacto</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h2>¡Super Tacos San Andrés!</h2>
+            <div class="hero-badge">🌮 Los Reyes del Sabor 🤠</div>
+            <p class="hero-descripcion">¡Los mejores tacos árabes y al pastor de San Andrés Cholula!</p>
+            <div>
+                <a href="#menu" class="btn-principal"><i class="fas fa-taco"></i> Ver Menú</a>
+                <a href="#pedidos" class="btn-principal"><i class="fas fa-motorcycle"></i> Ordenar Ahora</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menú Principal -->
+    <section id="menu" class="seccion">
+        <h2 class="titulo-seccion"><i class="fas fa-utensils" style="color: #ffb300;"></i> Nuestro Menú <i class="fas fa-utensils" style="color: #ffb300;"></i></h2>
+        <p class="subtitulo-seccion">Tacos Árabes y al Pastor con receta de la casa</p>
+        
+        <div class="menu-grid">
+            <div class="tarjeta-taco">
+                <div class="tarjeta-header">🌮🥩<span class="etiqueta-especial">⭐ Especial</span></div>
+                <div class="tarjeta-body">
+                    <h3>Orden de Tacos al Pastor</h3>
+                    <p>5 Tacos al pastor con piña, cilantro, cebolla y salsa. ¡La orden completa!</p>
+                    <span class="incluye-nopales">🌵 Incluye nopales fritos</span>
+                    <div class="precio">$60 MXN</div>
+                </div>
+            </div>
+            
+            <div class="tarjeta-taco">
+                <div class="tarjeta-header">🌯✨</div>
+                <div class="tarjeta-body">
+                    <h3>Tacos de Tortilla de Harina</h3>
+                    <p>Elige: Árabes o Al Pastor. Tortilla de harina grande con carne.</p>
+                    <span class="incluye-nopales">🌵 Incluye nopales fritos</span>
+                    <div class="precio">$30 MXN</div>
+                    <p><small>Precio por pieza</small></p>
+                </div>
+            </div>
+            
+            <div class="tarjeta-taco">
+                <div class="tarjeta-header">🥖🍖</div>
+                <div class="tarjeta-body">
+                    <h3>Cemitas</h3>
+                    <p>Cemita con carne árabe o al pastor.</p>
+                    <span class="incluye-nopales">🌵 Incluye nopales fritos</span>
+                    <div class="precio">$30 MXN</div>
+                </div>
+            </div>
+            
+            <div class="tarjeta-taco">
+                <div class="tarjeta-header">🧀🔥<span class="etiqueta-especial">Favorita</span></div>
+                <div class="tarjeta-body">
+                    <h3>Gringas</h3>
+                    <p>Doble tortilla de harina con queso fundido. Elige: Árabes o Al Pastor.</p>
+                    <span class="incluye-nopales">🌵 Incluye nopales fritos</span>
+                    <div class="precio">$65 MXN</div>
+                </div>
+            </div>
+            
+            <div class="tarjeta-taco">
+                <div class="tarjeta-header">🥘🔥</div>
+                <div class="tarjeta-body">
+                    <h3>Alambres</h3>
+                    <p>Carne al pastor o árabe con pimientos, cebolla, tocino y queso gratinado.</p>
+                    <span class="incluye-nopales">🌵 Incluye nopales fritos</span>
+                    <div class="precio">$95 MXN</div>
+                    <p><small>Incluye tortillas de maíz</small></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección CON QUESO -->
+    <section id="con-queso" class="seccion">
+        <div class="seccion-con-queso">
+            <h2 class="titulo-seccion" style="color: #b71c1c;">
+                <i class="fas fa-cheese" style="color: #ffb300;"></i> 
+                ¡CON QUESO! 
+                <i class="fas fa-cheese" style="color: #ffb300;"></i>
+            </h2>
+            <p class="subtitulo-seccion" style="margin-bottom: 30px;">Agrega queso fundido a tus favoritos por solo $5 extra</p>
+            
+            <div class="queso-grid">
+                <div class="queso-item">
+                    <div class="icono">🌮🧀</div>
+                    <h3>Orden de Tacos al Pastor</h3>
+                    <p>Con queso fundido + nopales fritos</p>
+                    <div class="precio-queso">$65 MXN</div>
+                    <span class="badge-queso">+ $5 por queso</span>
+                </div>
+                
+                <div class="queso-item">
+                    <div class="icono">🌯🧀</div>
+                    <h3>Taco de Harina</h3>
+                    <p>Árabe o Al Pastor con queso + nopales fritos</p>
+                    <div class="precio-queso">$35 MXN</div>
+                    <span class="badge-queso">+ $5 por queso</span>
+                </div>
+                
+                <div class="queso-item">
+                    <div class="icono">🥖🧀</div>
+                    <h3>Cemita con Queso</h3>
+                    <p>Cemita + queso extra + nopales fritos</p>
+                    <div class="precio-queso">$35 MXN</div>
+                    <span class="badge-queso">+ $5 por queso</span>
+                </div>
+            </div>
+            
+            <p style="text-align: center; margin-top: 30px; font-style: italic; color: #8b1a1a; font-size: 1.1rem;">
+                * Las Gringas y Alambres ya incluyen queso en su preparación
+            </p>
+        </div>
+    </section>
+
+    <!-- Sección CARNE POR KILO -->
+    <section id="carne-kilo" class="seccion">
+        <div class="seccion-carne-kilo">
+            <h2 class="titulo-seccion" style="color: #b71c1c;">
+                <i class="fas fa-weight-hanging" style="color: #ffb300;"></i> 
+                CARNE POR KILO 
+                <i class="fas fa-weight-hanging" style="color: #ffb300;"></i>
+            </h2>
+            <p class="subtitulo-seccion" style="margin-bottom: 30px;">Lleva nuestra deliciosa carne para preparar en casa</p>
+            
+            <div class="carne-grid">
+                <div class="carne-item">
+                    <div class="icono-carne">🥩</div>
+                    <h3>1/4 Kilo</h3>
+                    <span class="tipo-carne">Árabe</span>
+                    <span class="tipo-carne">Al Pastor</span>
+                    <div class="precio-carne">$85 MXN</div>
+                </div>
+                
+                <div class="carne-item">
+                    <div class="icono-carne">🥩</div>
+                    <h3>1/2 Kilo</h3>
+                    <span class="tipo-carne">Árabe</span>
+                    <span class="tipo-carne">Al Pastor</span>
+                    <div class="precio-carne">$140 MXN</div>
+                </div>
+                
+                <div class="carne-item">
+                    <div class="icono-carne">🍖</div>
+                    <h3>3/4 Kilo</h3>
+                    <span class="tipo-carne">Árabe</span>
+                    <span class="tipo-carne">Al Pastor</span>
+                    <div class="precio-carne">$205 MXN</div>
+                </div>
+                
+                <div class="carne-item">
+                    <div class="icono-carne">🍖</div>
+                    <h3>1 Kilo</h3>
+                    <span class="tipo-carne">Árabe</span>
+                    <span class="tipo-carne">Al Pastor</span>
+                    <div class="precio-carne">$270 MXN</div>
+                </div>
+            </div>
+            
+            <p style="text-align: center; margin-top: 30px; font-style: italic; color: #8b1a1a; font-size: 1.1rem;">
+                🌵 Toda la carne incluye nopales fritos para acompañar
+		</p>
+	    <p style="text-align: center; margin-top: 30px; font-style: italic; color: #8b1a1a; font-size: 1.1rem;">
+		Salsa verde, roja o árabe, tortillas de harina, tortillas de maiz, cemitas,
+            </p>
+	    <p style="text-align: center; margin-top: 30px; font-style: italic; color: #8b1a1a; font-size: 1.1rem;">
+		Cebolla, cilantro, piña y limones.
+		</p>
+        </div>
+    </section>
+
+    <!-- Calificar y Reseñas -->
+    <section id="calificar" class="seccion">
+        <div class="rating-section">
+            <h2 class="titulo-seccion" style="font-size: 2.8rem;"><i class="fas fa-star" style="color: #ffb300;"></i> Califica tu Experiencia <i class="fas fa-star" style="color: #ffb300;"></i></h2>
+            <p style="text-align: center; font-size: 1.3rem;">¡Tu opinión nos ayuda a mejorar! 🌟</p>
+            
+            <div style="text-align: center;">
+                <div class="estrellas-interactivas" id="estrellasRating">
+                    <span class="estrella" data-valor="1"><i class="fas fa-star"></i></span>
+                    <span class="estrella" data-valor="2"><i class="fas fa-star"></i></span>
+                    <span class="estrella" data-valor="3"><i class="fas fa-star"></i></span>
+                    <span class="estrella" data-valor="4"><i class="fas fa-star"></i></span>
+                    <span class="estrella" data-valor="5"><i class="fas fa-star"></i></span>
+                </div>
+                <p style="font-weight: bold; font-size: 1.2rem;">Tu calificación: <span id="puntuacionSeleccionada">0</span> estrellas</p>
+            </div>
+            
+            <div class="form-review">
+                <input type="text" id="nombreCliente" placeholder="Tu nombre">
+                <textarea id="comentarioTexto" rows="4" placeholder="Cuéntanos tu experiencia con nuestros tacos..."></textarea>
+                <button class="btn-enviar" onclick="enviarReseña()"><i class="fas fa-paper-plane"></i> Enviar Reseña</button>
+                <p style="text-align: center; margin-top: 15px; font-size: 1rem; color: #888;">✅ Tu reseña será revisada y publicada pronto.</p>
+            </div>
+            
+            <div style="margin-top: 45px;">
+                <h3 style="color: var(--rojo); text-align: center; font-size: 2.2rem;"><i class="fas fa-comment-dots"></i> Lo que dicen nuestros clientes <i class="fas fa-comment-dots"></i></h3>
+                <div class="reseñas-publicas" id="listaReseñasPublicas">
+                    <p style="text-align: center; color: #888; font-size: 1.1rem;">Sé el primero en dejar una reseña ⭐</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pedidos -->
+    <section id="pedidos" class="seccion">
+        <h2 class="titulo-seccion"><i class="fas fa-shopping-basket"></i> Realiza tu Pedido <i class="fas fa-shopping-basket"></i></h2>
+        <div class="pedido-form">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px;">
+                <div class="input-grupo">
+                    <label><i class="fas fa-user"></i> Nombre completo</label>
+                    <input type="text" id="pedidoNombre" placeholder="Ej. Juan Pérez">
+                </div>
+                <div class="input-grupo">
+                    <label><i class="fas fa-phone"></i> Teléfono</label>
+                    <input type="tel" id="pedidoTelefono" placeholder="222 374 3802">
+                </div>
+                <div class="input-grupo">
+                    <label><i class="fas fa-map-marker-alt"></i> Dirección de entrega</label>
+                    <input type="text" id="pedidoDireccion" placeholder="Calle, número, colonia">
+                </div>
+                <div class="input-grupo">
+                    <label><i class="fas fa-taco"></i> Producto</label>
+                    <select id="pedidoTipo">
+                        <option value="">Selecciona tu producto</option>
+                        <option value="Orden de Tacos al Pastor">🌮 Orden Tacos al Pastor - $60</option>
+                        <option value="Taco de Harina Árabe">🌯 Taco Harina Árabe - $30</option>
+                        <option value="Taco de Harina Al Pastor">🌯 Taco Harina Al Pastor - $30</option>
+                        <option value="Cemita">🥖 Cemita - $30</option>
+                        <option value="Gringa Árabe">🧀 Gringa Árabe - $65</option>
+                        <option value="Gringa Al Pastor">🧀 Gringa Al Pastor - $65</option>
+                        <option value="Alambre">🥘 Alambre - $95</option>
+                        <option value="Orden Tacos al Pastor CON QUESO">🌮🧀 Orden Tacos Pastor c/Queso - $65</option>
+                        <option value="Taco Harina CON QUESO">🌯🧀 Taco Harina c/Queso - $35</option>
+                        <option value="Cemita CON QUESO">🥖🧀 Cemita c/Queso - $35</option>
+                        <option value="1/4 Kilo Carne">🥩 1/4 Kilo Carne - $85</option>
+                        <option value="1/2 Kilo Carne">🥩 1/2 Kilo Carne - $140</option>
+                        <option value="3/4 Kilo Carne">🍖 3/4 Kilo Carne - $205</option>
+                        <option value="1 Kilo Carne">🍖 1 Kilo Carne - $270</option>
+                    </select>
+                </div>
+                <div class="input-grupo">
+                    <label><i class="fas fa-sort-numeric-up"></i> Cantidad</label>
+                    <input type="number" id="pedidoCantidad" min="1" value="3" placeholder="Cantidad">
+                </div>
+            </div>
+            <div class="input-grupo">
+                <label><i class="fas fa-sticky-note"></i> Notas adicionales</label>
+                <textarea id="pedidoNotas" rows="2" placeholder="¿Con todo? ¿Sin cebolla? ¿Salsa aparte?"></textarea>
+            </div>
+            <button class="btn-principal" style="width: 100%; justify-content: center; margin-top: 20px;" onclick="realizarPedido()">
+                <i class="fas fa-motorcycle"></i> ¡Ordenar ya!
+            </button>
+            <div class="pedido-confirmacion" id="confirmacionPedido">
+                ✅ ¡Pedido enviado con éxito! El dueño lo recibirá en privado.
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="seccion">
+        <h2 class="titulo-seccion"><i class="fas fa-address-book"></i> Contacto <i class="fas fa-address-book"></i></h2>
+        <div class="contacto-wrapper">
+            <div class="contacto-info" style="flex: 1;">
+                <h3><i class="fas fa-phone-alt"></i> ¡Llámanos!</h3>
+                <p><i class="fas fa-phone"></i> <strong>Teléfono:</strong> 222 374 3802</p>
+                <p><i class="fab fa-whatsapp"></i> <strong>WhatsApp:</strong> +52 222 374 3802</p>
+                <a href="https://wa.me/522223743802" target="_blank" class="btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> Enviar WhatsApp
+                </a>
+                <hr style="border-color: var(--amarillo); margin: 25px 0;">
+                <p><i class="fas fa-clock"></i> <strong>Horario:</strong> Lun-Dom 12:00 pm - 2:00 am</p>
+                <div class="direccion-destacada">
+                    <p><i class="fas fa-map-marker-alt"></i> <strong>Dirección:</strong></p>
+                    <p style="font-size: 1.3rem; margin-top: 10px;">Calle 3 Sur 302</p>
+                    <p style="font-size: 1.1rem;">San Miguelito Xochimehuacan</p>
+                    <p style="font-size: 1.1rem;">72815 San Andrés Cholula, Pue.</p>
+                    <p style="margin-top: 15px; background: rgba(255,179,0,0.3); padding: 10px; border-radius: 20px; text-align: center;">
+                        ⛪ <strong>¡Junto a la iglesia!</strong> ⛪
+                    </p>
+                </div>
+            </div>
+            <div style="flex: 1; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <div style="font-size: 9rem; animation: floatMascot 4s ease-in-out infinite;">🌮🤠</div>
+                <p style="font-weight: bold; font-size: 1.5rem; margin-top: 15px;">¡Super Tacos San Andrés!</p>
+                <p style="font-size: 1.2rem;">Los reyes del taco árabe y al pastor</p>
+                <p style="font-size: 1.1rem; margin-top: 10px;">⛪ ¡Búscanos junto a la iglesia!</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p style="font-size: 1.3rem; font-weight: bold;">© 2025 Super Tacos San Andrés · Los Reyes del Taco</p>
+        <p style="font-size: 1.1rem;">🌮 Árabes y Al Pastor con nopales fritos 🤠</p>
+        <p style="margin-top: 15px;">📞 222 374 3802 | 📱 WhatsApp: +52 222 374 3802</p>
+        <p style="margin-top: 10px;">📍 Calle 3 Sur 302, San Miguelito Xochimehuacan, 72815 San Andrés Cholula, Pue. | ⛪ Junto a la iglesia</p>
+    </footer>
+
+    <!-- ==================== PANEL DE ADMINISTRACIÓN (COMPLETAMENTE OCULTO) ==================== -->
+    <div class="admin-panel" id="panelAdmin">
+        <div class="admin-content">
+            <button class="btn-cerrar-admin" onclick="cerrarPanelAdmin()">✕</button>
+            <h2 style="color: var(--rojo); text-align: center; font-size: 2.5rem; margin-bottom: 30px;">
+                <i class="fas fa-user-shield"></i> Panel del Dueño <i class="fas fa-user-shield"></i>
+            </h2>
+            
+            <div id="loginAdmin" class="login-admin">
+                <h3><i class="fas fa-lock"></i> Acceso Restringido</h3>
+                <p style="margin: 20px 0;">Ingresa la contraseña para ver pedidos y reseñas:</p>
+                <input type="password" id="passwordAdmin" placeholder="Contraseña" style="padding: 15px; border-radius: 25px; border: 3px solid #ddd; width: 80%; font-size: 1.1rem; text-align: center; margin-bottom: 15px;">
+                <br>
+                <button class="btn-enviar" onclick="loginDueño()"><i class="fas fa-key"></i> Ingresar</button>
+                <p id="errorPassword" style="color: red; margin-top: 10px; display: none;"></p>
+            </div>
+            
+            <div id="contenidoAdmin" style="display: none;">
+                <div class="admin-tabs">
+                    <button class="admin-tab activo" onclick="cambiarTab('pedidos')"><i class="fas fa-clipboard-list"></i> Pedidos</button>
+                    <button class="admin-tab" onclick="cambiarTab('resenas')"><i class="fas fa-star"></i> Reseñas</button>
+                    <button class="admin-tab" onclick="cambiarTab('config')"><i class="fas fa-cog"></i> Configuración</button>
+                </div>
+                
+                <div id="tabPedidos" class="tab-content">
+                    <h3 style="margin-bottom: 20px;"><i class="fas fa-motorcycle"></i> Pedidos Recibidos</h3>
+                    <div id="listaPedidosAdmin" style="max-height: 500px; overflow-y: auto;"></div>
+                    <button onclick="marcarPedidosAtendidos()" style="background: #4caf50; color: white; border: none; padding: 14px 30px; border-radius: 30px; margin-top: 20px; cursor: pointer; font-weight: bold;">
+                        <i class="fas fa-check-double"></i> Marcar Todos Como Atendidos
+                    </button>
+                </div>
+                
+                <div id="tabResenas" class="tab-content" style="display: none;">
+                    <h3 style="margin-bottom: 20px;"><i class="fas fa-comments"></i> Reseñas de Clientes</h3>
+                    <div id="listaResenasAdmin" style="max-height: 500px; overflow-y: auto;"></div>
+                    <button onclick="gestionarReseñas()" style="background: #ff9800; color: white; border: none; padding: 14px 30px; border-radius: 30px; margin-top: 20px; cursor: pointer; font-weight: bold;">
+                        <i class="fas fa-check-circle"></i> Aprobar Todas las Reseñas
+                    </button>
+                </div>
+                
+                <div id="tabConfig" class="tab-content" style="display: none;">
+                    <h3 style="margin-bottom: 20px;"><i class="fas fa-cog"></i> Configuración</h3>
+                    <button onclick="exportarDatos()" style="background: #9c27b0; color: white; border: none; padding: 14px 30px; border-radius: 30px; cursor: pointer; font-weight: bold; margin: 10px;">
+                        <i class="fas fa-download"></i> Exportar Datos
+                    </button>
+                    <button onclick="cerrarSesion()" style="background: #f44336; color: white; border: none; padding: 14px 30px; border-radius: 30px; cursor: pointer; font-weight: bold; margin: 10px;">
+                        <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== CONFIGURACIÓN ====================
+        const CONTRASEÑA_CORRECTA = 'QWSsuperTacos.214%&-10';
+        let calificacionActual = 0;
+        let sesionIniciada = false;
+        let clicksMascota = 0;
+        let timerClicks = null;
+        
+        // ==================== ACCESO SECRETO AL PANEL ADMIN ====================
+        const mascotaSecreta = document.getElementById('mascotaSecreta');
+        
+        mascotaSecreta.addEventListener('click', function(e) {
+            e.stopPropagation();
+            clicksMascota++;
+            
+            if (clicksMascota === 1) {
+                timerClicks = setTimeout(() => {
+                    clicksMascota = 0;
+                }, 2000);
+            }
+            
+            if (clicksMascota >= 3) {
+                clearTimeout(timerClicks);
+                clicksMascota = 0;
+                abrirPanelAdmin();
+            }
+        });
+        
+        mascotaSecreta.addEventListener('touchstart', function(e) {
+            e.stopPropagation();
+            clicksMascota++;
+            
+            if (clicksMascota === 1) {
+                timerClicks = setTimeout(() => {
+                    clicksMascota = 0;
+                }, 2000);
+            }
+            
+            if (clicksMascota >= 3) {
+                clearTimeout(timerClicks);
+                clicksMascota = 0;
+                abrirPanelAdmin();
+            }
+        });
+        
+        function abrirPanelAdmin() {
+            document.getElementById('panelAdmin').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            if (sesionIniciada) {
+                document.getElementById('loginAdmin').style.display = 'none';
+                document.getElementById('contenidoAdmin').style.display = 'block';
+                cargarDatosAdmin();
+            } else {
+                document.getElementById('loginAdmin').style.display = 'block';
+                document.getElementById('contenidoAdmin').style.display = 'none';
+                document.getElementById('passwordAdmin').value = '';
+                document.getElementById('errorPassword').style.display = 'none';
+            }
+        }
+        
+        function cerrarPanelAdmin() {
+            document.getElementById('panelAdmin').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        function loginDueño() {
+            const password = document.getElementById('passwordAdmin').value;
+            
+            if (password === CONTRASEÑA_CORRECTA) {
+                sesionIniciada = true;
+                document.getElementById('loginAdmin').style.display = 'none';
+                document.getElementById('contenidoAdmin').style.display = 'block';
+                document.getElementById('passwordAdmin').value = '';
+                document.getElementById('errorPassword').style.display = 'none';
+                cargarDatosAdmin();
+                document.getElementById('tabPedidos').style.display = 'block';
+                document.getElementById('tabResenas').style.display = 'none';
+                document.getElementById('tabConfig').style.display = 'none';
+            } else {
+                document.getElementById('errorPassword').textContent = '❌ Contraseña incorrecta';
+                document.getElementById('errorPassword').style.display = 'block';
+                document.getElementById('passwordAdmin').value = '';
+            }
+        }
+        
+        function cerrarSesion() {
+            sesionIniciada = false;
+            document.getElementById('loginAdmin').style.display = 'block';
+            document.getElementById('contenidoAdmin').style.display = 'none';
+            document.getElementById('errorPassword').style.display = 'none';
+        }
+        
+        function cambiarTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+            document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('activo'));
+            
+            if (tab === 'pedidos') {
+                document.getElementById('tabPedidos').style.display = 'block';
+                document.querySelector('.admin-tab:nth-child(1)').classList.add('activo');
+                cargarPedidosAdmin();
+            } else if (tab === 'resenas') {
+                document.getElementById('tabResenas').style.display = 'block';
+                document.querySelector('.admin-tab:nth-child(2)').classList.add('activo');
+                cargarResenasAdmin();
+            } else if (tab === 'config') {
+                document.getElementById('tabConfig').style.display = 'block';
+                document.querySelector('.admin-tab:nth-child(3)').classList.add('activo');
+            }
+        }
+        
+        function cargarDatosAdmin() {
+            cargarPedidosAdmin();
+        }
+        
+        function cargarPedidosAdmin() {
+            const lista = document.getElementById('listaPedidosAdmin');
+            const pedidos = JSON.parse(localStorage.getItem('pedidosPrivadosSanAndres')) || [];
+            
+            if (pedidos.length === 0) {
+                lista.innerHTML = '<p style="color: #888; text-align: center; padding: 30px;">No hay pedidos aún.</p>';
+                return;
+            }
+            
+            lista.innerHTML = pedidos.map(p => `
+                <div class="pedido-card">
+                    <strong>🆔 Pedido #${p.id}</strong> 
+                    <span style="background: ${p.estado === 'Pendiente' ? '#ff9800' : '#4caf50'}; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; color: white;">${p.estado}</span>
+                    <p><strong>Cliente:</strong> ${p.nombre} · 📞 ${p.telefono}</p>
+                    <p>📍 ${p.direccion}</p>
+                    <p>🛒 ${p.cantidad}x ${p.tipo}</p>
+                    <p><small>📝 ${p.notas}</small></p>
+                    <p style="font-size: 0.8rem; color: #666;">${p.fecha}</p>
+                    <button onclick="marcarPedidoAtendido(${p.id})" style="background: #4caf50; color: white; border: none; padding: 8px 20px; border-radius: 20px; cursor: pointer; margin-top: 10px;">
+                        <i class="fas fa-check"></i> Marcar Atendido
+                    </button>
+                </div>
+            `).join('');
+        }
+        
+        function marcarPedidoAtendido(id) {
+            let pedidos = JSON.parse(localStorage.getItem('pedidosPrivadosSanAndres')) || [];
+            pedidos = pedidos.map(p => {
+                if (p.id === id) p.estado = 'Atendido';
+                return p;
+            });
+            localStorage.setItem('pedidosPrivadosSanAndres', JSON.stringify(pedidos));
+            cargarPedidosAdmin();
+        }
+        
+        function marcarPedidosAtendidos() {
+            if (confirm('¿Marcar todos los pedidos como atendidos?')) {
+                let pedidos = JSON.parse(localStorage.getItem('pedidosPrivadosSanAndres')) || [];
+                pedidos = pedidos.map(p => { p.estado = 'Atendido'; return p; });
+                localStorage.setItem('pedidosPrivadosSanAndres', JSON.stringify(pedidos));
+                cargarPedidosAdmin();
+            }
+        }
+        
+        function cargarResenasAdmin() {
+            const lista = document.getElementById('listaResenasAdmin');
+            const pendientes = JSON.parse(localStorage.getItem('resenasPendientesSanAndres')) || [];
+            const aprobadas = JSON.parse(localStorage.getItem('resenasAprobadasSanAndres')) || [];
+            
+            if (pendientes.length === 0 && aprobadas.length === 0) {
+                lista.innerHTML = '<p style="color: #888; text-align: center; padding: 30px;">No hay reseñas aún.</p>';
+                return;
+            }
+            
+            let html = '';
+            
+            if (pendientes.length > 0) {
+                html += '<h4 style="color: #ff9800;">⏳ Pendientes de Aprobación</h4>';
+                pendientes.forEach(r => {
+                    html += `
+                        <div style="background: #fff3e0; padding: 15px; border-radius: 15px; margin-bottom: 10px; border-left: 5px solid #ff9800;">
+                            <strong>${r.nombre}</strong> - ${'★'.repeat(r.estrellas)}${'☆'.repeat(5 - r.estrellas)}
+                            <p>${r.comentario}</p>
+                            <small>${r.fecha}</small>
+                            <br>
+                            <button onclick="aprobarResena(${r.id})" style="background: #4caf50; color: white; border: none; padding: 6px 15px; border-radius: 15px; cursor: pointer; margin-top: 5px;">✅ Aprobar</button>
+                            <button onclick="rechazarResena(${r.id})" style="background: #f44336; color: white; border: none; padding: 6px 15px; border-radius: 15px; cursor: pointer;">❌ Rechazar</button>
+                        </div>
+                    `;
+                });
+            }
+            
+            if (aprobadas.length > 0) {
+                html += '<h4 style="color: #4caf50; margin-top: 20px;">✅ Reseñas Publicadas</h4>';
+                aprobadas.forEach(r => {
+                    html += `
+                        <div style="background: #e8f5e9; padding: 15px; border-radius: 15px; margin-bottom: 10px; border-left: 5px solid #4caf50;">
+                            <strong>${r.nombre}</strong> - ${'★'.repeat(r.estrellas)}${'☆'.repeat(5 - r.estrellas)}
+                            <p>${r.comentario}</p>
+                            <small>${r.fecha}</small>
+                        </div>
+                    `;
+                });
+            }
+            
+            lista.innerHTML = html;
+        }
+        
+        function aprobarResena(id) {
+            let pendientes = JSON.parse(localStorage.getItem('resenasPendientesSanAndres')) || [];
+            let aprobadas = JSON.parse(localStorage.getItem('resenasAprobadasSanAndres')) || [];
+            
+            const resena = pendientes.find(r => r.id === id);
+            if (resena) {
+                resena.aprobada = true;
+                aprobadas.unshift(resena);
+                pendientes = pendientes.filter(r => r.id !== id);
+                localStorage.setItem('resenasPendientesSanAndres', JSON.stringify(pendientes));
+                localStorage.setItem('resenasAprobadasSanAndres', JSON.stringify(aprobadas));
+                cargarResenasAdmin();
+                mostrarReseñasPublicas();
+            }
+        }
+        
+        function rechazarResena(id) {
+            if (confirm('¿Eliminar esta reseña permanentemente?')) {
+                let pendientes = JSON.parse(localStorage.getItem('resenasPendientesSanAndres')) || [];
+                pendientes = pendientes.filter(r => r.id !== id);
+                localStorage.setItem('resenasPendientesSanAndres', JSON.stringify(pendientes));
+                cargarResenasAdmin();
+            }
+        }
+        
+        function gestionarReseñas() {
+            if (confirm('¿Aprobar todas las reseñas pendientes?')) {
+                let pendientes = JSON.parse(localStorage.getItem('resenasPendientesSanAndres')) || [];
+                let aprobadas = JSON.parse(localStorage.getItem('resenasAprobadasSanAndres')) || [];
+                
+                pendientes.forEach(r => { r.aprobada = true; });
+                aprobadas = [...pendientes, ...aprobadas];
+                localStorage.setItem('resenasAprobadasSanAndres', JSON.stringify(aprobadas));
+                localStorage.setItem('resenasPendientesSanAndres', JSON.stringify([]));
+                cargarResenasAdmin();
+                mostrarReseñasPublicas();
+            }
+        }
+        
+        function exportarDatos() {
+            const pedidos = JSON.parse(localStorage.getItem('pedidosPrivadosSanAndres')) || [];
+            const reseñas = JSON.parse(localStorage.getItem('resenasAprobadasSanAndres')) || [];
+            const datos = { pedidos, reseñas, exportado: new Date().toISOString() };
+            const blob = new Blob([JSON.stringify(datos, null, 2)], {type: 'application/json'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'datos_super_tacos_san_andres.json';
+            a.click();
+        }
+        
+        // ==================== SISTEMA DE ESTRELLAS ====================
+        const estrellas = document.querySelectorAll('.estrella');
+        const puntuacionSpan = document.getElementById('puntuacionSeleccionada');
+        
+        estrellas.forEach(estrella => {
+            estrella.addEventListener('click', function() {
+                calificacionActual = parseInt(this.getAttribute('data-valor'));
+                actualizarEstrellas();
+                puntuacionSpan.textContent = calificacionActual;
+            });
+            
+            estrella.addEventListener('mouseover', function() {
+                const valor = parseInt(this.getAttribute('data-valor'));
+                estrellas.forEach((e, index) => {
+                    if (index < valor) e.classList.add('activa');
+                    else e.classList.remove('activa');
+                });
+            });
+            
+            estrella.addEventListener('mouseout', () => actualizarEstrellas());
+        });
+        
+        function actualizarEstrellas() {
+            estrellas.forEach((estrella, index) => {
+                if (index < calificacionActual) estrella.classList.add('activa');
+                else estrella.classList.remove('activa');
+            });
+        }
+        
+        // ==================== RESEÑAS ====================
+        function enviarReseña() {
+            const nombre = document.getElementById('nombreCliente').value.trim();
+            const comentario = document.getElementById('comentarioTexto').value.trim();
+            
+            if (!nombre || !comentario || calificacionActual === 0) {
+                alert('Por favor, llena tu nombre, escribe un comentario y selecciona una calificación.');
+                return;
+            }
+            
+            const reseña = {
+                id: Date.now(),
+                nombre: nombre,
+                estrellas: calificacionActual,
+                comentario: comentario,
+                fecha: new Date().toLocaleString('es-MX'),
+                aprobada: false
+            };
+            
+            let reseñasPendientes = JSON.parse(localStorage.getItem('resenasPendientesSanAndres')) || [];
+            reseñasPendientes.unshift(reseña);
+            localStorage.setItem('resenasPendientesSanAndres', JSON.stringify(reseñasPendientes));
+            
+            document.getElementById('nombreCliente').value = '';
+            document.getElementById('comentarioTexto').value = '';
+            calificacionActual = 0;
+            actualizarEstrellas();
+            puntuacionSpan.textContent = '0';
+            
+            alert('✅ ¡Reseña enviada! Será revisada por el dueño y publicada pronto.');
+            mostrarReseñasPublicas();
+        }
+        
+        function mostrarReseñasPublicas() {
+            const lista = document.getElementById('listaReseñasPublicas');
+            const reseñasAprobadas = JSON.parse(localStorage.getItem('resenasAprobadasSanAndres')) || [];
+            
+            if (reseñasAprobadas.length === 0) {
+                lista.innerHTML = '<p style="text-align: center; color: #888; font-size: 1.1rem;">Sé el primero en dejar una reseña ⭐</p>';
+                return;
+            }
+            
+            lista.innerHTML = reseñasAprobadas.map(r => `
+                <div class="reseña-item">
+                    <strong style="font-size: 1.3rem;">${r.nombre}</strong>
+                    <span style="color: #ffb300; margin-left: 15px; font-size: 1.2rem;">${'★'.repeat(r.estrellas)}${'☆'.repeat(5 - r.estrellas)}</span>
+                    <span style="float: right; font-size: 0.9rem; color: #888;">${r.fecha}</span>
+                    <p style="margin-top: 12px; font-size: 1.05rem;">${r.comentario}</p>
+                </div>
+            `).join('');
+        }
+        
+        // ==================== PEDIDOS ====================
+        function realizarPedido() {
+            const nombre = document.getElementById('pedidoNombre').value.trim();
+            const telefono = document.getElementById('pedidoTelefono').value.trim();
+            const direccion = document.getElementById('pedidoDireccion').value.trim();
+            const tipo = document.getElementById('pedidoTipo').value;
+            const cantidad = document.getElementById('pedidoCantidad').value;
+            const notas = document.getElementById('pedidoNotas').value.trim();
+            
+            if (!nombre || !telefono || !direccion || !tipo || !cantidad) {
+                alert('Completa todos los campos obligatorios para hacer tu pedido.');
+                return;
+            }
+            
+            const pedido = {
+                id: Date.now(),
+                nombre,
+                telefono,
+                direccion,
+                tipo,
+                cantidad,
+                notas: notas || 'Sin notas',
+                fecha: new Date().toLocaleString('es-MX'),
+                estado: 'Pendiente'
+            };
+            
+            let pedidos = JSON.parse(localStorage.getItem('pedidosPrivadosSanAndres')) || [];
+            pedidos.unshift(pedido);
+            localStorage.setItem('pedidosPrivadosSanAndres', JSON.stringify(pedidos));
+            
+            const confirmacion = document.getElementById('confirmacionPedido');
+            confirmacion.style.display = 'block';
+            setTimeout(() => confirmacion.style.display = 'none', 5000);
+            
+            document.getElementById('pedidoNombre').value = '';
+            document.getElementById('pedidoTelefono').value = '';
+            document.getElementById('pedidoDireccion').value = '';
+            document.getElementById('pedidoTipo').value = '';
+            document.getElementById('pedidoCantidad').value = '3';
+            document.getElementById('pedidoNotas').value = '';
+        }
+        
+        // ==================== INICIALIZACIÓN ====================
+        window.onload = function() {
+            mostrarReseñasPublicas();
+        };
+        
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && document.getElementById('panelAdmin').style.display === 'block') {
+                cerrarPanelAdmin();
+            }
+        });
+        
+        document.getElementById('panelAdmin').addEventListener('click', function(e) {
+            if (e.target === this) {
+                cerrarPanelAdmin();
+            }
+        });
+    </script>
+</body>
+</html>
